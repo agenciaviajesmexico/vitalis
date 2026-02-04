@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VITALIS | Medicina Funcional y Nutrición de Elite</title>
+    <meta name="description" content="Salud integrativa y nutrición de precisión.">
+    
+    <!-- Fuentes: Manrope (Moderno) y Playfair Display (Elegancia) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        vitalis: {
+                            black: '#0F1715',   /* Negro verdoso muy profundo */
+                            dark: '#1A2C28',    /* Verde Botánico Oscuro */
+                            copper: '#BC9B79',  /* Cobre elegante (menos amarillo que el dorado) */
+                            sand: '#F7F7F5',    /* Gris muy cálido casi blanco */
+                            white: '#FFFFFF',
+                            glass: 'rgba(255, 255, 255, 0.1)'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Manrope', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'luxury': '0 20px 40px -10px rgba(26, 44, 40, 0.15)',
+                        'glow': '0 0 20px rgba(188, 155, 121, 0.3)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Tipografía fluida */
+        h1, h2, h3 { letter-spacing: -0.02em; }
+        
+        /* Glassmorphism Classes */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .glass-dark {
+            background: rgba(15, 23, 21, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Imágenes con reveal */
+        .reveal-img {
+            clip-path: inset(0 0 0 0);
+            transition: transform 0.7s ease-out;
+        }
+        .group:hover .reveal-img {
+            transform: scale(1.05);
+        }
+
+        /* Botón animado */
+        .btn-modern {
+            position: relative;
+            overflow: hidden;
+            transition: color 0.4s;
+            z-index: 1;
+        }
+        .btn-modern::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: #1A2C28;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s ease-out;
+            z-index: -1;
+        }
+        .btn-modern:hover::before {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+        .btn-modern:hover { color: white; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #fff; }
+        ::-webkit-scrollbar-thumb { background: #BC9B79; }
+    </style>
+</head>
+<body class="font-sans text-vitalis-black bg-white antialiased">
+
+    <!-- Navbar Flotante Glass -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 px-6 md:px-12 flex justify-between items-center glass-dark text-white border-none">
+        <a href="#" class="flex items-center gap-2 group">
+            <span class="font-serif text-2xl font-medium tracking-wide text-white group-hover:text-vitalis-copper transition-colors">VITALIS.</span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-10 text-xs font-medium tracking-widest uppercase text-gray-300">
+            <a href="#filosofia" class="hover:text-white transition-colors">Filosofía</a>
+            <a href="#metodo" class="hover:text-white transition-colors">Método</a>
+            <a href="#servicios" class="hover:text-white transition-colors">Servicios</a>
+        </div>
+
+        <a href="#contacto" class="hidden md:block border border-white/20 px-6 py-2 text-xs tracking-widest uppercase hover:bg-white hover:text-vitalis-black transition-all duration-300">
+            Agendar
+        </a>
+
+        <!-- Mobile Menu Trigger -->
+        <button class="md:hidden text-white"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
+    </nav>
+
+    <!-- Hero Section Moderno: Split Design -->
+    <header class="relative min-h-screen flex flex-col md:flex-row bg-vitalis-black text-white overflow-hidden">
+        <!-- Parte Izquierda: Texto -->
+        <div class="w-full md:w-1/2 flex flex-col justify-center px-8 md:px-20 py-20 relative z-10">
+            <div class="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5"></div>
+            
+            <span class="text-vitalis-copper text-xs font-bold tracking-[0.2em] uppercase mb-6 flex items-center gap-3">
+                <span class="w-8 h-[1px] bg-vitalis-copper"></span> Medicina de Precisión
+            </span>
+            
+            <h1 class="font-serif text-6xl md:text-7xl lg:text-8xl leading-[1.1] mb-8">
+                Diseñamos tu <br>
+                <span class="italic text-gray-400 font-light">biología.</span>
+            </h1>
+            
+            <p class="text-gray-400 font-light text-lg max-w-md mb-12 leading-relaxed">
+                Más allá de la salud convencional. Integramos genómica avanzada y nutrición molecular para extender tu longevidad y potenciar tu rendimiento.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-6">
+                <a href="#filosofia" class="btn-modern border border-vitalis-copper text-vitalis-copper px-8 py-4 text-xs font-bold tracking-widest uppercase text-center">
+                    Explorar el Método
+                </a>
+            </div>
+        </div>
+
+        <!-- Parte Derecha: Imagen Immersiva -->
+        <div class="w-full md:w-1/2 relative h-[50vh] md:h-auto overflow-hidden group">
+            <img src="https://images.unsplash.com/photo-1600618528240-fb9fc964b853?q=80&w=2070&auto=format&fit=crop" 
+                 class="absolute inset-0 w-full h-full object-cover transition-transform duration-[2s] ease-in-out group-hover:scale-110 opacity-80"
+                 alt="Lifestyle Luxury Health">
+            <div class="absolute inset-0 bg-gradient-to-t from-vitalis-black via-transparent to-transparent md:bg-gradient-to-l opacity-90"></div>
+        </div>
+        
+        <!-- Elemento flotante decorativo -->
+        <div class="absolute bottom-10 right-10 hidden md:block animate-pulse">
+            <div class="w-24 h-24 rounded-full border border-white/10 flex items-center justify-center text-[10px] text-white/50 uppercase tracking-widest text-center">
+                Scroll<br>Down
+            </div>
+        </div>
+    </header>
+
+    <!-- SECCIÓN FILOSOFÍA REDISEÑADA (Overlap & Modern) -->
+    <section id="filosofia" class="py-32 bg-white relative">
+        <div class="container mx-auto px-6 md:px-12">
+            <!-- Layout Asimétrico -->
+            <div class="flex flex-col lg:flex-row items-center relative">
+                
+                <!-- 1. Imagen Grande (Fondo visual) -->
+                <div class="w-full lg:w-3/5 relative z-0 mb-10 lg:mb-0">
+                    <div class="overflow-hidden rounded-[2rem] shadow-luxury aspect-[4/5] lg:aspect-[4/3]">
+                        <img src="https://images.unsplash.com/photo-1544367563-12123d8965cd?q=80&w=2070&auto=format&fit=crop" 
+                             class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000"
+                             alt="Nutrition Art">
+                    </div>
+                    <!-- Decoración Geométrica -->
+                    <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-vitalis-sand rounded-full -z-10"></div>
+                </div>
+
+                <!-- 2. Contenido Flotante (Glass Card Overlap) -->
+                <div class="w-full lg:w-1/2 lg:absolute lg:right-12 lg:top-1/2 lg:transform lg:-translate-y-1/2 z-10">
+                    <div class="glass-panel p-10 md:p-16 rounded-tl-[3rem] rounded-br-[3rem] shadow-xl relative">
+                        <!-- Icono decorativo -->
+                        <div class="absolute -top-6 -right-6 w-16 h-16 bg-vitalis-copper flex items-center justify-center rounded-full text-white text-2xl font-serif italic shadow-glow">V</div>
+                        
+                        <h4 class="text-vitalis-copper text-xs font-bold tracking-widest uppercase mb-4">Nuestra Filosofía</h4>
+                        <h2 class="font-serif text-4xl md:text-5xl text-vitalis-black mb-8 leading-tight">
+                            No tratamos síntomas. <br>
+                            <span class="italic text-vitalis-dark/70">Optimizamos sistemas.</span>
+                        </h2>
+                        
+                        <p class="text-gray-600 font-light leading-relaxed mb-6">
+                            El modelo médico tradicional espera a que la enfermedad aparezca. En VITALIS, utilizamos <strong class="text-vitalis-dark font-medium">biomarcadores predictivos</strong> para detenerla antes de que comience.
+                        </p>
+                        
+                        <ul class="space-y-4 text-sm text-gray-500 font-medium">
+                            <li class="flex items-center gap-3">
+                                <span class="w-2 h-2 rounded-full bg-vitalis-copper"></span>
+                                Análisis Genético Integral
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span class="w-2 h-2 rounded-full bg-vitalis-copper"></span>
+                                Restauración Metabólica
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span class="w-2 h-2 rounded-full bg-vitalis-copper"></span>
+                                Longevidad Celular
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios Modernos (Cards Limpias) -->
+    <section id="servicios" class="py-32 bg-vitalis-sand">
+        <div class="container mx-auto px-6 md:px-12">
+            <div class="flex justify-between items-end mb-20">
+                <div>
+                    <h2 class="font-serif text-4xl md:text-5xl text-vitalis-black mb-2">Ciencia Aplicada</h2>
+                    <p class="text-gray-500 font-light">Intervenciones clínicas personalizadas.</p>
+                </div>
+                <a href="#" class="hidden md:block text-xs font-bold uppercase tracking-widest border-b border-vitalis-black pb-1 hover:text-vitalis-copper hover:border-vitalis-copper transition-colors">Ver Todo</a>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="group bg-white rounded-2xl p-8 hover:shadow-luxury transition-all duration-500 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-vitalis-sand rounded-bl-full -mr-4 -mt-4 transition-all group-hover:bg-vitalis-copper/10"></div>
+                    <div class="w-12 h-12 rounded-xl bg-vitalis-black text-white flex items-center justify-center mb-8 text-xl font-serif italic group-hover:bg-vitalis-copper transition-colors">01</div>
+                    <h3 class="font-serif text-2xl mb-4 group-hover:translate-x-2 transition-transform">Nutrigenómica</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed mb-8">Decodificamos tu ADN para prescribir la nutrición exacta que tus genes requieren para expresarse saludablemente.</p>
+                    <div class="w-full h-[1px] bg-gray-100 group-hover:bg-vitalis-copper/30 transition-colors"></div>
+                    <div class="mt-6 flex justify-between items-center opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+                        <span class="text-xs font-bold uppercase tracking-widest text-vitalis-copper">Detalles</span>
+                        <svg class="w-4 h-4 text-vitalis-copper" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="group bg-vitalis-dark text-white rounded-2xl p-8 shadow-2xl transform md:-translate-y-4 relative overflow-hidden">
+                    <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-10"></div>
+                    <div class="w-12 h-12 rounded-xl bg-white/10 text-vitalis-copper flex items-center justify-center mb-8 text-xl font-serif italic border border-white/5">02</div>
+                    <h3 class="font-serif text-2xl mb-4 text-vitalis-copper">Bio-Identical Hormones</h3>
+                    <p class="text-sm text-gray-300 leading-relaxed mb-8">Restablecemos el equilibrio hormonal óptimo para recuperar la energía, libido y claridad mental de la juventud.</p>
+                    <div class="w-full h-[1px] bg-white/10"></div>
+                    <div class="mt-6 flex justify-between items-center">
+                        <span class="text-xs font-bold uppercase tracking-widest text-white">Más Solicitado</span>
+                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="group bg-white rounded-2xl p-8 hover:shadow-luxury transition-all duration-500 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-vitalis-sand rounded-bl-full -mr-4 -mt-4 transition-all group-hover:bg-vitalis-copper/10"></div>
+                    <div class="w-12 h-12 rounded-xl bg-vitalis-black text-white flex items-center justify-center mb-8 text-xl font-serif italic group-hover:bg-vitalis-copper transition-colors">03</div>
+                    <h3 class="font-serif text-2xl mb-4 group-hover:translate-x-2 transition-transform">IV Therapy Lounge</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed mb-8">Infusiones intravenosas de vitaminas y quelación de metales en un entorno de spa privado.</p>
+                    <div class="w-full h-[1px] bg-gray-100 group-hover:bg-vitalis-copper/30 transition-colors"></div>
+                    <div class="mt-6 flex justify-between items-center opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+                        <span class="text-xs font-bold uppercase tracking-widest text-vitalis-copper">Detalles</span>
+                        <svg class="w-4 h-4 text-vitalis-copper" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visual Break -->
+    <section class="py-24 bg-white overflow-hidden">
+        <div class="container mx-auto px-6 text-center">
+            <p class="text-xs font-bold uppercase tracking-[0.3em] text-gray-400 mb-6">Partners & Tecnología</p>
+            <div class="flex flex-wrap justify-center gap-12 md:gap-24 opacity-40 grayscale">
+                <!-- Logos simulados con texto -->
+                <span class="font-serif text-2xl font-bold">GENOVA<span class="text-xs align-top">®</span></span>
+                <span class="font-sans text-2xl font-bold tracking-tighter">DUTCH<span class="text-xs align-top">TEST</span></span>
+                <span class="font-serif text-2xl italic">Thorne</span>
+                <span class="font-sans text-2xl font-light border border-black px-2">ORA</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Moderno Minimalista -->
+    <footer class="bg-vitalis-black text-white py-20 border-t border-white/5">
+        <div class="container mx-auto px-6 md:px-12">
+            <div class="flex flex-col md:flex-row justify-between items-start gap-12">
+                <div>
+                    <h2 class="font-serif text-3xl mb-6">VITALIS.</h2>
+                    <p class="text-gray-500 text-sm max-w-xs">Torre Vía Corporativo, Piso 18<br>Ciudad de México, CDMX</p>
+                </div>
+                
+                <div class="flex gap-12 text-sm text-gray-400">
+                    <div class="flex flex-col gap-4">
+                        <span class="text-white font-bold uppercase tracking-widest text-xs">Menu</span>
+                        <a href="#" class="hover:text-vitalis-copper transition-colors">Filosofía</a>
+                        <a href="#" class="hover:text-vitalis-copper transition-colors">Servicios</a>
+                        <a href="#" class="hover:text-vitalis-copper transition-colors">Especialistas</a>
+                    </div>
+                    <div class="flex flex-col gap-4">
+                        <span class="text-white font-bold uppercase tracking-widest text-xs">Legal</span>
+                        <a href="#" class="hover:text-vitalis-copper transition-colors">Privacidad</a>
+                        <a href="#" class="hover:text-vitalis-copper transition-colors">Términos</a>
+                    </div>
+                    <div class="flex flex-col gap-4">
+                        <span class="text-white font-bold uppercase tracking-widest text-xs">Social</span>
+                        <a href="#" class="hover:text-vitalis-copper transition-colors">Instagram</a>
+                        <a href="#" class="hover:text-vitalis-copper transition-colors">LinkedIn</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-20 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center text-xs text-gray-600">
+                <p>&copy; 2024 VITALIS Health Institute.</p>
+                <p class="mt-2 md:mt-0">Diseñado con excelencia.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Efecto simple de cambio de nav al scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-2', 'bg-vitalis-black/90');
+                navbar.classList.remove('py-4', 'bg-transparent');
+            } else {
+                navbar.classList.add('py-4');
+                navbar.classList.remove('py-2');
+            }
+        });
+    </script>
+</body>
+</html>
